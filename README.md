@@ -22,17 +22,28 @@ See your electricity usage, solar return **and gas usage** from the [HomeWizard 
 
 ## Sensors
 
-Apple Home has no electricity or gas meter. The values are shown as light sensors, so Home displays "lux" after them:
+These sensors work on every version of Apple Home. HomeKit has no sensor type for electricity or gas, so they are light sensors and Home displays "lux" after them:
 
 | Sensor | "lux" means | Option |
 | --- | --- | --- |
 | Power Usage | watts | `showPower` |
 | Power Return | watts | `showReturn` |
-| Gas Last Hour | litres | `showGasHour` |
-| Gas Today | litres (1000 = 1 m³) | `showGasToday` |
+| Gas Last Hour | m³ | `showGasHour` |
+| Gas Today | m³ | `showGasToday` |
 | Gas Meter | m³ | `showGasTotal` |
 
 Set an option to `false` to hide that sensor. `pollInterval` sets how often the meter is read, in seconds (default 10).
+
+## Electricity in kWh (Matter)
+
+The plugin can also publish the P1 Meter as a real electricity meter, with watts and kWh in the **Energy** section of Apple Home. There is no gas meter for Apple Home yet, so gas stays a light sensor.
+
+You need Homebridge 2, iOS 27 and a home hub (HomePod or Apple TV) on version 27.
+
+1. Turn on Matter for the bridge that runs this plugin, in the Homebridge UI, and restart Homebridge.
+2. Add the bridge to Apple Home with the Matter code from the Homebridge UI. This code is separate from the HomeKit code.
+
+Set `showEnergyMeter` to `false` to turn this off.
 
 ## Good to know
 
@@ -48,7 +59,9 @@ Bekijk je stroomverbruik, teruglevering **en gasverbruik** van de HomeWizard P1-
 2. Installeer `homebridge-homewizard-p1` in Homebridge.
 3. Vul het adres van je P1-meter in en herstart Homebridge.
 
-Apple Woning kent geen stroom- of gasmeter. Daarom staat er "lux" achter de waarden: bij stroom is dat watt, bij Gas Last Hour en Gas Today liter en bij Gas Meter m³. Je kunt de sensoren in Woning zelf een Nederlandse naam geven.
+Apple Woning kent geen stroom- of gasmeter. Daarom staat er "lux" achter de waarden: bij stroom is dat watt en bij gas m³. Je kunt de sensoren in Woning zelf een Nederlandse naam geven.
+
+Met Homebridge 2, iOS 27 en een woninghub kun je stroom ook als echte meter in kWh zien, bij Energie in Woning. Zet daarvoor Matter aan voor de bridge in Homebridge en voeg de bridge met de Matter-code toe aan Woning.
 
 ## License
 

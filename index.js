@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { GasTracker, readGas } from './gas.js';
+import { MatterMeter } from './meter.js';
 
 const PLUGIN = 'homebridge-homewizard-p1';
 const PLATFORM = 'HomeWizardP1';
@@ -35,6 +36,10 @@ class HomeWizardP1 {
     this.cached.set(accessory.UUID, accessory);
   }
 
+  configureMatterAccessory(accessory) {
+    this.cachedMeter = accessory;
+  }
+
   async start() {
     if (!this.host) {
       this.log.error('Enter the address of your P1 Meter in the plugin settings.');
@@ -48,6 +53,8 @@ class HomeWizardP1 {
     }
     this.gas = new GasTracker(state);
     this.setupSensors();
+    this.meter = new MatterMeter(this.log, this.api, PLUGIN, PLATFORM, this.config.showEnergyMeter !== false);
+    await this.meter.removeIfDisabled(this.cachedMeter);
     await this.poll();
   }
 
@@ -98,6 +105,7 @@ class HomeWizardP1 {
       this.show('power', Math.max(0, watt));
       this.show('return', Math.max(0, -watt));
     }
+    await this.meter.update(data);
     const reading = readGas(data);
     if (!reading) {
       if (!this.gasWarned) this.log.warn('The P1 Meter does not report a gas reading.');
@@ -106,8 +114,8 @@ class HomeWizardP1 {
     }
     const changed = this.gas.add(reading);
     const usage = this.gas.usage();
-    this.show('gasHour', usage.hourLitres);
-    this.show('gasToday', usage.todayLitres);
+    this.show('gasHour', usage.hourM3);
+    this.show('gasToday', usage.todayM3);
     this.show('gasTotal', usage.totalM3);
     this.log.debug(`${watt} W, gas ${JSON.stringify(usage)}`);
     if (changed) {

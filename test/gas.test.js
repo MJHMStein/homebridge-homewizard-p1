@@ -17,8 +17,8 @@ test('counts hour and day and resets after midnight', () => {
   const g = new GasTracker();
   for (let i = 0; i <= 24; i++) g.add({ m3: 100 + i * 0.01, time: at(29, 22, i * 5) });
   // 22:00 to 00:00; the 23:55 reading is the start of the 30th.
-  assert.deepEqual(g.usage(at(30, 0)), { totalM3: 100.24, todayLitres: 10, hourLitres: 120 });
-  assert.equal(g.usage(at(31, 0)).todayLitres, 0);
+  assert.deepEqual(g.usage(at(30, 0)), { totalM3: 100.24, todayM3: 0.01, hourM3: 0.12 });
+  assert.equal(g.usage(at(31, 0)).todayM3, 0);
 });
 
 test('ignores repeated readings and survives a restart', () => {
@@ -27,14 +27,14 @@ test('ignores repeated readings and survives a restart', () => {
   assert.equal(g.add({ m3: 10, time: at(29, 10) }), false);
   const h = new GasTracker(JSON.parse(JSON.stringify(g.state)));
   h.add({ m3: 10.5, time: at(29, 10, 30) });
-  assert.equal(h.usage(at(29, 10, 30)).todayLitres, 500);
+  assert.equal(h.usage(at(29, 10, 30)).todayM3, 0.5);
 });
 
 test('no spike after a long outage or a new meter', () => {
   const g = new GasTracker();
   g.add({ m3: 10, time: at(27, 10) });
   g.add({ m3: 20, time: at(29, 10) });
-  assert.deepEqual(g.usage(at(29, 10)), { totalM3: 20, todayLitres: 0, hourLitres: 0 });
+  assert.deepEqual(g.usage(at(29, 10)), { totalM3: 20, todayM3: 0, hourM3: 0 });
   g.add({ m3: 1, time: at(29, 11) });
-  assert.deepEqual(g.usage(at(29, 11)), { totalM3: 1, todayLitres: 0, hourLitres: 0 });
+  assert.deepEqual(g.usage(at(29, 11)), { totalM3: 1, todayM3: 0, hourM3: 0 });
 });

@@ -19,6 +19,9 @@ export function readGas(data) {
     .sort((a, b) => b.time - a.time)[0] ?? null;
 }
 
+// The meter counts in steps of 0.001 m³; this removes floating point noise.
+const round = (m3) => Math.round(m3 * 1000) / 1000;
+
 const startOfDay = (time) => new Date(time.getFullYear(), time.getMonth(), time.getDate()).getTime();
 
 /**
@@ -61,15 +64,15 @@ export class GasTracker {
   usage(now = new Date()) {
     const { samples, day, dayStart } = this.state;
     const last = samples.at(-1);
-    if (!last) return { totalM3: 0, todayLitres: 0, hourLitres: 0 };
+    if (!last) return { totalM3: 0, todayM3: 0, hourM3: 0 };
     const cutoff = now.getTime() - HOUR;
     const from = samples.findLast((x) => x.t <= cutoff) ?? samples[0];
     // A start point from before a long outage would inflate the hourly usage.
     const base = cutoff - from.t <= HOUR / 4 ? from : samples.find((x) => x.t > cutoff) ?? last;
     return {
       totalM3: last.m3,
-      todayLitres: day === startOfDay(now) ? Math.round((last.m3 - dayStart) * 1000) : 0,
-      hourLitres: Math.round((last.m3 - base.m3) * 1000),
+      todayM3: day === startOfDay(now) ? round(last.m3 - dayStart) : 0,
+      hourM3: round(last.m3 - base.m3),
     };
   }
 }
