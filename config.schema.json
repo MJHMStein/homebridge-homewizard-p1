@@ -1,0 +1,19 @@
+{
+  "pluginAlias": "HomeWizardP1",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "required": ["name", "host"],
+    "properties": {
+      "name": { "title": "Name", "type": "string", "default": "HomeWizard P1" },
+      "host": { "title": "P1 Meter address", "type": "string", "placeholder": "p1meter-xxxxxx.local or 192.168.x.x", "description": "Turn on the local API in the HomeWizard Energy app first." },
+      "pollInterval": { "title": "Poll interval (seconds)", "type": "integer", "default": 10, "minimum": 1, "maximum": 3600 },
+      "showPower": { "title": "Power usage (W)", "type": "boolean", "default": true },
+      "showReturn": { "title": "Power return (W)", "type": "boolean", "default": true },
+      "showGasHour": { "title": "Gas last hour (litres)", "type": "boolean", "default": true },
+      "showGasToday": { "title": "Gas today (litres)", "type": "boolean", "default": true },
+      "showGasTotal": { "title": "Gas meter reading (m³)", "type": "boolean", "default": true }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "homebridge-homewizard-p1",
+  "displayName": "HomeWizard P1",
+  "version": "1.0.0",
+  "description": "Electricity, solar return and gas usage from the HomeWizard P1 Meter in Apple Home, using the local API.",
+  "author": "MJHMStein",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "homepage": "https://github.com/MJHMStein/homebridge-homewizard-p1#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/MJHMStein/homebridge-homewizard-p1.git" },
+  "bugs": { "url": "https://github.com/MJHMStein/homebridge-homewizard-p1/issues" },
+  "keywords": ["homebridge-plugin", "supports-hap", "homewizard", "p1", "smart-meter", "energy", "gas", "slimme-meter"],
+  "engines": { "node": "^22 || ^24 || ^26", "homebridge": "^1.8.0 || ^2.0.0" },
+  "files": ["index.js", "gas.js", "config.schema.json", "CHANGELOG.md"],
+  "scripts": { "test": "node --test" }
+}
